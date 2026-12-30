@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ore's Theorem (k = 1 Case of the Enomoto-Ota Conjecture)"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of Ore's (1960) theorem
+    and the k = 1 case of the Enomoto-Ota conjecture
+    (EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one): every finite
+    simple graph on n >= 1 vertices with Ore degree-sum condition sigma_2(G) >= n
+    admits a Hamiltonian path starting at any prescribed vertex.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C38"]
+
+sources:
+  - title: "Note on Hamilton circuits"
+    authors:
+      - "Oystein Ore"
+    type: "article"
+    location: "Amer. Math. Monthly 67 (1960), 55"
+    relationship: "formalizes"
+    note: "Proves Hamiltonian cycle existence for n >= 3 via descending induction on missing edges and crossover suffix reversal, then rotates to start at any prescribed vertex."
+  - title: "Formal Conjectures: Paper/EnomotoOtaConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/EnomotoOtaConjecture.lean"
+    type: "formalization"
+    location: "FormalConjectures/Paper/EnomotoOtaConjecture.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of
+    EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one for all finite
+    types V (including n = 1, 2 and n >= 3) using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0, Mathlib, lake comparator with NanoDa and con-ron"
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+      notes: "Self-contained Ore's theorem proof via missing-edge induction and suffix reversal."
+
+verification:
+  lean_version: "4.35.0"
+  toolchain: "leanprover/lean4:v4.35.0"
+  mathlib_rev: "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  build_command: "lake build"
+  comparator_config: "comparator.json"
+  external_kernels:
+    - "nanoda_bin"
+    - "con-ron"
+
+targets:
+  - name: "EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one"
+    source_file: "FormalConjectures/Paper/EnomotoOtaConjecture.lean"
+    challenge_file: "Challenge.lean"
+    solution_file: "Solution.lean"
+    status: "proved"
